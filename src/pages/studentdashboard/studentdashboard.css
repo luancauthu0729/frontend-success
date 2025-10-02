@@ -1,0 +1,412 @@
+/* Define root variables for easier theme management */
+:root {
+  --primary-font: 'Poppins', sans-serif;
+  --primary-color: #007bff; /* A vibrant blue for primary actions */
+  --primary-hover-color: #0056b3;
+  --secondary-color: #28a745; /* Green for success, profile elements */
+  --secondary-hover-color: #1e7e34;
+  --accent-color: #17a2b8; /* Teal for accents or information */
+  --text-color-dark: #343a40; /* Dark gray for main text */
+  --text-color-light: #6c757d; /* Lighter gray for secondary text */
+  --background-color-page: #f4f7fc; /* Light, clean background for the page */
+  --background-color-card: #ffffff; /* White for cards */
+  --border-color: #dee2e6; /* Standard border color */
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --error-color: #dc3545;
+
+  --padding-xs: 0.5rem;
+  --padding-sm: 0.75rem;
+  --padding-md: 1rem;
+  --padding-lg: 1.5rem;
+  --border-radius-sm: 0.25rem;
+  --border-radius-md: 0.5rem;
+}
+
+/* Base styling for the component container */
+.student-dashboard-container {
+  font-family: var(--primary-font);
+  background-color: var(--background-color-page);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: var(--padding-lg);
+  background-image: url('/studentdash.jpg'); /* As specified */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Optional: for parallax effect */
+  position: relative;
+}
+
+/* Overlay for background image to improve text readability */
+.student-dashboard-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.5); /* Light overlay */
+  z-index: 1;
+}
+
+.student-dashboard-main {
+  width: 100%;
+  max-width: 1200px; /* Increased max-width for better layout on larger screens */
+  text-align: center;
+  z-index: 2; /* Ensure content is above the overlay */
+  position: relative;
+}
+
+.student-dashboard-title {
+  font-size: 2.25rem; /* Responsive font size */
+  font-weight: 700; /* Bolder */
+  color: var(--primary-color);
+  padding-bottom: var(--padding-md);
+  margin-bottom: var(--padding-lg);
+  border-bottom: 3px solid var(--accent-color);
+  display: inline-block; /* Keeps border contained */
+}
+
+.student-dashboard-header {
+  margin-bottom: var(--padding-lg);
+  padding: var(--padding-md);
+  background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white for header text readability */
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.student-dashboard-header h2 {
+  font-size: 1.75rem;
+  color: var(--text-color-dark);
+  font-weight: 600;
+  margin-bottom: var(--padding-xs);
+}
+
+.student-dashboard-header p {
+  font-size: 1rem;
+  color: var(--text-color-light);
+}
+
+.error-message {
+  color: var(--error-color);
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  padding: var(--padding-md);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: var(--padding-lg);
+}
+
+
+/* Flex container for main content sections */
+.student-dashboard-flex {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  justify-content: space-around; /* Better distribution */
+  gap: var(--padding-lg);
+  margin-top: var(--padding-lg);
+}
+
+/* General card styling */
+.student-dashboard-card {
+  background: var(--background-color-card);
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  flex: 1 1 400px; /* Flex properties for responsiveness */
+  min-width: 300px; /* Minimum width for cards */
+  padding: var(--padding-lg);
+  text-align: left; /* Align text to left for readability */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student-dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.student-dashboard-card h2 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: var(--padding-md);
+  text-align: center; /* Center card titles */
+  font-weight: 600;
+}
+
+/* Profile section styling */
+.student-profile-container {
+  flex: 2 1 600px; /* Allow profile to take more space */
+  order: 1; /* Default order */
+}
+
+.student-profile-card {
+  background-color: var(--background-color-card);
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 6px 15px var(--shadow-color);
+  padding: var(--padding-lg);
+  transition: transform 0.3s ease-in-out;
+}
+
+.student-profile-card:hover {
+  transform: scale(1.01); /* Subtle hover effect */
+}
+
+.student-profile-card h2 {
+  font-size: 1.75rem;
+  margin-bottom: var(--padding-lg);
+  color: var(--secondary-color);
+  font-weight: 600;
+  text-align: center;
+}
+
+.student-profile-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid */
+  gap: var(--padding-md);
+  margin-bottom: var(--padding-lg);
+}
+.student-profile-item-full-width {
+  grid-column: 1 / -1; /* Make school selector span full width if needed */
+}
+
+
+.student-profile-item {
+  text-align: left;
+}
+
+.student-profile-item label {
+  font-size: 0.9rem; /* Slightly smaller label */
+  font-weight: 500;
+  color: var(--text-color-light);
+  margin-bottom: var(--padding-xs);
+  display: block;
+}
+
+.student-profile-item input[type="text"],
+.student-profile-item input[type="email"],
+.student-profile-item select {
+  width: 100%;
+  padding: var(--padding-sm) var(--padding-md);
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  outline: none;
+  background-color: #fdfdfd; /* Slightly off-white */
+  transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  box-sizing: border-box;
+}
+
+.student-profile-item input:disabled,
+.student-profile-item select:disabled {
+  background-color: #e9ecef; /* Gray out disabled fields */
+  cursor: not-allowed;
+}
+
+.student-profile-item input:focus,
+.student-profile-item select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.student-profile-save-btn {
+  width: 100%;
+  padding: var(--padding-md) var(--padding-lg);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #fff;
+  background-color: var(--secondary-color);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: var(--padding-md);
+}
+
+.student-profile-save-btn:hover {
+  background-color: var(--secondary-hover-color);
+  transform: translateY(-2px);
+}
+
+.student-profile-save-btn:active {
+  background-color: #19692c; /* Darker green for active state */
+  transform: translateY(0);
+}
+
+/* Referral Card Specific Styles */
+.student-referral-card {
+    order: 2; /* Default order */
+    text-align: center; /* Center content within this card */
+}
+.referral-code {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--primary-color);
+    background-color: #e7f3ff;
+    padding: var(--padding-sm) var(--padding-md);
+    border-radius: var(--border-radius-sm);
+    margin: var(--padding-sm) auto;
+    display: inline-block;
+    border: 1px dashed var(--primary-color);
+}
+.teacher-contacts {
+    list-style: none;
+    padding: 0;
+    margin: var(--padding-md) 0;
+    text-align: left;
+}
+.teacher-contacts li {
+    margin-bottom: var(--padding-sm);
+    font-size: 0.95rem;
+}
+.teacher-contacts .phone-number {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+
+/* Button styling for "View More" or "Copy" */
+.student-dashboard-view-more-btn {
+  display: inline-block;
+  margin-top: var(--padding-md);
+  color: var(--primary-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: var(--padding-sm) var(--padding-md);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--border-radius-sm);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.student-dashboard-view-more-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* "My Classes" section */
+.student-my-classes {
+  background-color: var(--background-color-card);
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  width: 100%; /* Full width */
+  margin-top: var(--padding-lg);
+  padding: var(--padding-lg);
+  order: 3; /* Default order */
+}
+
+.student-my-classes h2 {
+  text-align: center;
+  font-size: 1.75rem;
+  color: var(--text-color-dark);
+  margin-bottom: var(--padding-lg);
+  font-weight: 600;
+}
+
+.student-my-classes ul {
+  list-style: none;
+  padding: 0;
+}
+
+.class-list-item { /* Renamed from .cannotclickbtn */
+  background: #fff3cd; /* Light yellow for informational items */
+  color: #856404; /* Dark yellow text */
+  border-left: 5px solid #ffc107; /* Amber border */
+  padding: var(--padding-md);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: var(--padding-sm);
+  font-size: 1.1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.class-list-item:hover {
+  background-color: #ffeeba; /* Slightly lighter yellow on hover */
+  transform: translateX(5px) scale(1.01); /* Subtle movement and scale */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) { /* Tablet and larger mobile */
+    .student-profile-card-grid {
+        grid-template-columns: 1fr; /* Stack profile items sooner */
+    }
+     .student-dashboard-flex {
+        flex-direction: column; /* Stack main sections */
+        align-items: center; /* Center stacked items */
+    }
+    .student-dashboard-card, .student-profile-container {
+        width: 100%;
+        max-width: 600px; /* Max width for cards when stacked */
+        flex-basis: auto; /* Reset flex-basis */
+    }
+}
+
+
+@media (max-width: 768px) { /* Medium devices */
+  .student-dashboard-title {
+    font-size: 2rem;
+  }
+  .student-dashboard-header h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .student-dashboard-main {
+    display: flex;
+    flex-direction: column;
+  }
+  .student-dashboard-title {
+    order: 1;
+    font-size: 1.8rem;
+  }
+  .student-dashboard-header {
+    order: 2;
+  }
+  .student-my-classes {
+    order: 3; /* Classes below profile and referral */
+  }
+   .student-dashboard-flex { /* This contains profile and referral */
+    order: 4; 
+    flex-direction: column; /* Ensure it's column */
+    gap: var(--padding-lg);
+  }
+  .student-profile-container {
+    order: 1; /* Profile first in flex */
+    width: 100%;
+  }
+  .student-referral-card {
+    order: 2; /* Referral second in flex */
+    width: 100%;
+  }
+  
+  .student-dashboard-card { /* General card adjustments for mobile */
+    width: 100%;
+    padding: var(--padding-md);
+  }
+  
+  .student-profile-card-grid {
+    grid-template-columns: 1fr; /* Single column for profile items */
+  }
+  .student-profile-item input,
+  .student-profile-item select,
+  .student-profile-save-btn {
+    font-size: 0.95rem; /* Slightly smaller font for inputs on mobile */
+  }
+  .student-profile-save-btn {
+    padding: var(--padding-sm) var(--padding-md);
+  }
+
+  .class-list-item {
+    font-size: 1rem;
+    padding: var(--padding-sm);
+  }
+  .referral-code{
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,268 @@
+/* Main leaderboard container */
+.lb-body {
+  background-color: #eef1f5; /* Light neutral background */
+  padding: 20px;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern system font */
+}
+
+.leaderboard-container {
+  margin: 0 auto;
+  padding: 40px 30px; /* Increased padding */
+  background: #ffffff; /* Clean white background */
+  border-radius: 25px; /* Softer border radius */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1), 0 6px 12px rgba(0, 0, 0, 0.08); /* Softer, layered shadow */
+  text-align: center;
+  color: #333; /* Darker text for better readability */
+  position: relative;
+  overflow: hidden; /* To contain pseudo-elements if needed */
+}
+.table-responsive{
+  min-height: 50vh;
+}
+/* Banner */
+.leaderboard-container::before {
+  content: 'BẢNG XẾP HẠNG'; /* Vietnamese */
+  position: absolute;
+  top: 0; /* Position at the very top */
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #007BFF, #0056b3); /* Vibrant blue gradient */
+  color: #fff;
+  font-weight: bold;
+  font-size: 22px; /* Adjusted font size */
+  padding: 12px 30px; /* Adjusted padding */
+  border-radius: 0 0 15px 15px; /* Rounded bottom corners */
+  box-shadow: 0px 4px 10px rgba(0, 91, 179, 0.3);
+  z-index: 10;
+  letter-spacing: 0.5px;
+}
+
+/* Category selection */
+.lb-category {
+  display: flex;
+  justify-content: center;
+  gap: 15px; /* Slightly reduced gap */
+  margin-bottom: 35px;
+  margin-top: 70px; /* Increased margin-top to avoid overlap with banner */
+}
+
+.lb-category p {
+  padding: 12px 25px; /* Increased padding */
+  background-color: #f0f0f0;
+  color: #333;
+  border-radius: 8px; /* Softer radius */
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  font-weight: 500;
+}
+
+.lb-category p:hover {
+  background: #007BFF;
+  color: #fff;
+  transform: translateY(-2px); /* Subtle lift effect */
+}
+
+.lb-category .selected {
+  background: #0056b3; /* Darker shade for selected */
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 86, 179, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Table styling */
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 18px 15px; /* Consistent padding */
+  border: 1px solid #dee2e6; /* Lighter border color */
+  text-align: center; /* Align text to left for readability */
+  font-size: 16px;
+  vertical-align: middle;
+}
+
+.leaderboard-table th {
+  background: #f8f9fa; /* Very light grey for header */
+  font-weight: 600;
+  color: #495057; /* Dark grey for header text */
+  text-align: center; /* Center align header text */
+}
+
+.leaderboard-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9; /* Subtle striping for rows */
+}
+
+.leaderboard-table tbody tr:hover {
+  background-color: #e9ecef; /* Hover effect for rows */
+}
+
+/* Top 3 User rank styling with richer colors */
+.leaderboard-table .top-user {
+  background-color: #fff3cd; /* Light Gold */
+  color: #664d03; /* Dark Gold text */
+  font-weight: bold;
+}
+.leaderboard-table .top-user td {
+  border-color: #ffeeba;
+}
+
+.leaderboard-table .second-user {
+  background-color: #e9ecef; /* Light Silver */
+  color: #495057; /* Dark Silver text */
+  font-weight: bold;
+}
+.leaderboard-table .second-user td {
+  border-color: #d6d8db;
+}
+
+.leaderboard-table .third-user {
+  background-color: #ffe8cc; /* Light Bronze */
+  color: #664229; /* Dark Bronze text */
+  font-weight: bold;
+}
+.leaderboard-table .third-user td {
+  border-color: #ffd8aa;
+}
+
+.leaderboard-table .other-user {
+  background-color: #ffffff;
+}
+
+.leaderboard-table td i {
+  margin-right: 10px;
+  font-size: 18px; /* Slightly larger icons */
+  color: #007BFF; /* Primary color for icons */
+  vertical-align: middle;
+}
+
+/* Specific icon colors for visual distinction */
+.leaderboard-table .fa-crown { color: #ffc107; } /* Gold */
+.leaderboard-table .fa-medal { color: #6c757d; } /* Silver/Bronze general medal */
+.leaderboard-table .top-user .fa-medal, .leaderboard-table .top-user .fa-crown { color: #e6a800; }
+.leaderboard-table .second-user .fa-medal { color: #adb5bd;}
+.leaderboard-table .third-user .fa-medal { color: #d99c66;}
+
+
+.leaderboard-table .fa-trophy { color: #ffc107; } /* Gold */
+.leaderboard-table .fa-user { color: #007BFF; } /* Blue */
+.leaderboard-table .fa-star { color: #fd7e14; } /* Orange-Gold for score */
+.leaderboard-table .fa-school { color: #28a745; } /* Green */
+.leaderboard-table .fa-map-marker-alt { color: #dc3545; } /* Red */
+.leaderboard-table .fa-city { color: #17a2b8; } /* Teal */
+
+
+.loading-text, .placeholder-text, .no-data td {
+  color: #6c757d;
+  font-size: 18px;
+  padding: 30px;
+  text-align: center;
+}
+.no-data td {
+    background-color: #f9f9f9;
+}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .leaderboard-container {
+    padding: 30px 15px;
+  }
+  .leaderboard-container::before {
+    font-size: 18px;
+    padding: 10px 20px;
+  }
+  .lb-category {
+    gap: 10px;
+    margin-top: 60px;
+    flex-wrap: wrap; /* Allow categories to wrap on smaller screens */
+  }
+  .lb-category p {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+  .leaderboard-table td i {
+    font-size: 16px;
+    margin-right: 5px;
+  }
+  /* Force table to not be like tables anymore */
+  /* .leaderboard-table thead {
+    display: none;
+  } */
+  /* .leaderboard-table tbody, .leaderboard-table tr, .leaderboard-table td {
+    display: block;
+    width: 100%;
+  } */
+
+
+  .leaderboard-table .top-user,
+  .leaderboard-table .second-user,
+  .leaderboard-table .third-user,
+  .leaderboard-table .other-user {
+    background-color: #fff; /* Reset background for stacked view, styling via border or ::before */
+  }
+    .leaderboard-table .top-user { border-left: 5px solid #ffc107; }
+    .leaderboard-table .second-user { border-left: 5px solid #adb5bd; }
+    .leaderboard-table .third-user { border-left: 5px solid #d99c66; }
+
+    .leaderboard-table td:first-child { /* Rank cell */
+        padding-left: 10px; /* No label needed for rank */
+        text-align: left;
+    }
+     .leaderboard-table td:first-child::before {
+        content: ""; /* Remove label for rank */
+     }
+}
+
+@media (max-width: 480px) {
+  .filteraddcontainer{
+   width: 200px !important;
+   left: -50px !important;
+}
+  .lb-category {
+    grid-template-columns: auto auto; /* Two columns for very small screens */
+    gap: 8px;
+  }
+  .lb-category p {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .leaderboard-container::before {
+    font-size: 16px;
+    padding: 8px 15px;
+  }
+  .leaderboard-table td {
+    font-size: 11px;
+  }
+   .leaderboard-table td::before {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .lb-category {
+    grid-template-columns: auto auto; /* Two columns for very small screens */
+    gap: 8px;
+  }
+  .lb-category p {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .leaderboard-container::before {
+    font-size: 16px;
+    padding: 8px 15px;
+  }
+  .leaderboard-table td {
+    font-size: 10px;
+  }
+   .leaderboard-table th {
+    font-size: 11px;
+  }
+ 
+}
